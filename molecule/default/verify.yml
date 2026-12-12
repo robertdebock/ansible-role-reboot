@@ -2,8 +2,20 @@
 - name: Verify
   hosts: all
   become: true
-  gather_facts: false
+  gather_facts: true
 
   tasks:
     - name: Check if connection still works
       ansible.builtin.ping:
+
+    - name: Gather package facts
+      ansible.builtin.package_facts:
+      when:
+        - ansible_facts['distribution'] == 'Amazon'
+
+    - name: Check that dnf-utils is installed on Amazon Linux
+      ansible.builtin.assert:
+        that:
+          - "'dnf-utils' in ansible_facts['packages']"
+      when:
+        - ansible_facts['distribution'] == 'Amazon'

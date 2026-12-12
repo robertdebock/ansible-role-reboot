@@ -3,6 +3,7 @@
 
 _reboot_requirements:
   default: []
+  Amazon: dnf-utils
   Debian: needrestart
   CentOS: yum-utils
   Fedora: dnf-utils
